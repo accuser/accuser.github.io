@@ -1,1 +1,1 @@
-[The Karn Book](https://accuser.dev/karn)
+[The Bynk Book](https://accuser.dev/bynk)

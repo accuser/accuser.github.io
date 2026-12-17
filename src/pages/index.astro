@@ -6,15 +6,17 @@ import ProjectCard from '../components/ProjectCard.astro';
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 const featured = work.filter((p) => p.data.featured);
 const other = work.filter((p) => !p.data.featured);
+const writing = (await getCollection('writing')).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <Base>
   <section class="intro wrap" aria-labelledby="intro-heading">
-    <h1 id="intro-heading">I build programming languages, developer tools and the material that teaches people to use them.</h1>
+    <h1 id="intro-heading">I build programming languages and developer tools, and write the books and guides that teach them.</h1>
     <p class="lede">
       Right now that means <a href="/work/bynk/">Bynk</a>, a language whose compiler checks your
-      architecture as well as your types, and <a href="/work/agilearn/">Agilearn</a>, free Python
-      guides that run in the browser.
+      architecture as well as your types; <a href="/work/agilearn/">Agilearn</a>, free Python
+      guides that run in the browser; and <a href="/work/transpose/">Transpose</a>, books that
+      bridge software engineering and data science.
     </p>
   </section>
 
@@ -38,6 +40,27 @@ const other = work.filter((p) => !p.data.featured);
       </section>
     )
   }
+
+  <section id="writing" class="writing wrap" aria-labelledby="writing-heading">
+    <h2 id="writing-heading" class="eyebrow">Writing</h2>
+    <ol>
+      {
+        writing.map((book) => (
+          <li>
+            <div class="book-head">
+              <h3><a href={book.data.href}>{book.data.title}</a></h3>
+              <p class="subtitle">{book.data.subtitle}</p>
+            </div>
+            <p class="book-summary">{book.data.summary}</p>
+            <p class="book-meta">
+              <span>{book.data.status}</span>
+              {book.data.caseStudy && <a href={book.data.caseStudy}>About the project</a>}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
 
   <section id="contact" class="contact wrap rule-top" aria-labelledby="contact-heading">
     <h2 id="contact-heading">Get in touch</h2>
@@ -75,6 +98,33 @@ const other = work.filter((p) => !p.data.featured);
     border-top: 1px solid var(--rule);
   }
   .other span { color: var(--ink-2); }
+  .writing { margin-top: 3rem; }
+  .writing > h2 { padding-bottom: 1.25rem; margin-bottom: 0; }
+  .writing ol { list-style: none; margin: 0; padding: 0; }
+  .writing li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 11rem;
+    gap: 0.5rem 2rem;
+    align-items: baseline;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+  @media (max-width: 52rem) {
+    .writing li { grid-template-columns: minmax(0, 1fr); }
+  }
+  .writing h3 { font-size: 1.375rem; margin: 0 0 0.25rem; }
+  .writing h3 a { text-decoration: none; }
+  .writing h3 a:hover { text-decoration: underline; }
+  .subtitle, .book-summary { margin: 0; color: var(--ink-2); }
+  .subtitle { font-size: 0.9375rem; }
+  .book-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+  }
   .contact {
     margin-top: 3rem;
     padding-top: 4rem;

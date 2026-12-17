@@ -29,4 +29,19 @@ const work = defineCollection({
   }),
 });
 
-export const collections = { work };
+const writing = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/writing' }),
+  schema: z.object({
+    title: z.string(),
+    /** A subtitle or the book's direction of travel. */
+    subtitle: z.string(),
+    summary: z.string(),
+    status: z.string(),
+    href: z.url(),
+    /** Optional link to a case study on this site. */
+    caseStudy: z.string().optional(),
+    order: z.number().default(100),
+  }),
+});
+
+export const collections = { work, writing };

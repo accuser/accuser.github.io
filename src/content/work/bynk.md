@@ -72,3 +72,13 @@ The language evolves in small, specification-first increments: each change is
 written down before it is built, and the Book documents only what compiles
 today. Over 5,000 commits and more than 100 tagged releases later, Bynk is at
 its 1.0 release candidate.
+
+## Books
+
+Three books sit beside the online Book, each with a different job:
+[*Architecture that Compiles*](https://github.com/bynk-lang/architecture-that-compiles)
+argues for the language's design, [*Building with
+Bynk*](https://github.com/bynk-lang/building-with-bynk) teaches it by building a
+multi-context online shop a chapter at a time, and [*Testing with
+Bynk*](https://github.com/bynk-lang/testing-with-bynk) shows how to verify that
+shop. All three are typeset for print and are in draft.

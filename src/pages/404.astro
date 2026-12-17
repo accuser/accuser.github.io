@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found">
+  <section class="wrap missing">
+    <p class="eyebrow">404</p>
+    <h1>There is nothing at this address.</h1>
+    <p>It may have moved. <a href="/">Go to the home page</a>, or look for <a href="https://bynk-lang.org/book/">The Bynk Book on bynk-lang.org</a>.</p>
+  </section>
+</Base>
+
+<style>
+  .missing { padding-block: clamp(3rem, 10vw, 7rem); }
+  h1 { font-size: clamp(2rem, 5vw, 3.25rem); margin: 0 0 1.25rem; }
+  p:last-child { color: var(--ink-2); max-width: var(--measure); }
+</style>

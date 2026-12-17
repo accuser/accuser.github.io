@@ -1,0 +1,86 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const featured = work.filter((p) => p.data.featured);
+const other = work.filter((p) => !p.data.featured);
+---
+
+<Base>
+  <section class="intro wrap" aria-labelledby="intro-heading">
+    <h1 id="intro-heading">I build programming languages, developer tools and the material that teaches people to use them.</h1>
+    <p class="lede">
+      Right now that means <a href="/work/bynk/">Bynk</a>, a language whose compiler checks your
+      architecture as well as your types, and <a href="/work/agilearn/">Agilearn</a>, free Python
+      guides that run in the browser.
+    </p>
+  </section>
+
+  <section id="work" class="work wrap" aria-labelledby="work-heading">
+    <h2 id="work-heading" class="eyebrow">Selected work</h2>
+    {featured.map((project) => <ProjectCard project={project} />)}
+  </section>
+
+  {
+    other.length > 0 && (
+      <section class="other wrap" aria-labelledby="other-heading">
+        <h2 id="other-heading" class="eyebrow">Also</h2>
+        <ul>
+          {other.map((p) => (
+            <li>
+              <a href={`/work/${p.id}/`}>{p.data.title}</a>
+              <span>{p.data.summary}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section id="contact" class="contact wrap rule-top" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Get in touch</h2>
+    <p>The best place to find me and my work is GitHub.</p>
+    <ul>
+      <li><a href="https://github.com/accuser">github.com/accuser</a></li>
+      <li><a href="https://github.com/bynk-lang">github.com/bynk-lang</a></li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    padding-block: clamp(3rem, 10vw, 7rem) clamp(3rem, 8vw, 5rem);
+  }
+  .intro h1 {
+    font-size: clamp(2.25rem, 6vw, 4.25rem);
+    max-width: 18em;
+    margin: 0 0 1.75rem;
+  }
+  .lede {
+    max-width: var(--measure);
+    margin: 0;
+    font-size: clamp(1.125rem, 2vw, 1.3125rem);
+    color: var(--ink-2);
+  }
+  .lede a { color: var(--ink); }
+  .work > h2 { margin-bottom: 0; padding-bottom: 1.25rem; }
+  .other ul { list-style: none; padding: 0; margin: 0; }
+  .other li {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: 1rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--rule);
+  }
+  .other span { color: var(--ink-2); }
+  .contact {
+    margin-top: 3rem;
+    padding-top: 4rem;
+  }
+  .contact h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); margin: 0 0 1rem; }
+  .contact p { color: var(--ink-2); margin: 0 0 1rem; }
+  .contact ul { margin: 0; padding: 0; list-style: none; font-size: 1.125rem; }
+  .contact li + li { margin-top: 0.25rem; }
+</style>
